@@ -1,4 +1,4 @@
-import type { MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+import type { AdminInviteStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
 
 /**
  * Status vocabulary: one label and tone per backend value. Pills read these
@@ -38,6 +38,13 @@ export const MARKET_STATUS: Record<MarketStatus, StatusMeta> = {
   unverified: { label: "Market unverified", tone: "neutral", description: "No market claim checked yet." },
   verified: { label: "Market verified", tone: "success", description: "Shop location matches its market." },
   flagged: { label: "Market flagged", tone: "attention", description: "Shop location doesn't match its market. Needs review." },
+};
+
+export const ADMIN_INVITE_STATUS: Record<AdminInviteStatus, StatusMeta> = {
+  pending: { label: "Invited", tone: "info", description: "Invitation sent. Waiting for them to accept." },
+  accepted: { label: "Accepted", tone: "success", description: "Accepted. Their staff account is active." },
+  revoked: { label: "Revoked", tone: "neutral", description: "The invitation was cancelled before it was used." },
+  expired: { label: "Expired", tone: "muted", description: "The invitation link passed its expiry unused." },
 };
 
 export const ROLE_LABEL: Record<string, string> = {

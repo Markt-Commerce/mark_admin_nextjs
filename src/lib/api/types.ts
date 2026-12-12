@@ -12,6 +12,7 @@ export const PERMISSIONS = [
   "user.verify_email",
   "user.force_logout",
   "user.manage_roles",
+  "user.manage_staff",
   "seller.view",
   "seller.verify",
   "seller.suspend",
@@ -123,6 +124,52 @@ export interface ResendVerificationResponse {
   email: string;
 }
 
+// --- Admin invites -------------------------------------------------------
+
+export const ADMIN_INVITE_STATUSES = ["pending", "accepted", "revoked", "expired"] as const;
+export type AdminInviteStatus = (typeof ADMIN_INVITE_STATUSES)[number];
+
+/** GET/POST /admin/invites. `expired` is derived from `expires_at`. */
+export interface AdminInvite {
+  id: number;
+  email: string;
+  /** An AdminRole value; a label is resolved through ROLE_LABEL. */
+  admin_role: string;
+  status: AdminInviteStatus;
+  invited_by_id: string | null;
+  invited_by_email: string | null;
+  accepted_user_id: string | null;
+  expires_at: string | null;
+  accepted_at: string | null;
+  created_at: string | null;
+  /**
+   * The single-use accept link. Only present on the create and resend
+   * responses: the raw token is never stored, so it can't be re-derived for
+   * a listed invite. To get a fresh link for an existing invite, resend it.
+   */
+  accept_url?: string;
+  /** Whether the invite email was sent. Only present on create and resend. */
+  email_sent?: boolean;
+}
+
+/** GET /admin/invites/accept?token= (public) */
+export interface AdminInviteAcceptPreview {
+  email: string;
+  admin_role: string;
+  expires_at: string | null;
+  /** True when the email has no account yet and must choose a password. */
+  needs_password: boolean;
+}
+
+/** POST /admin/invites/accept (public) */
+export interface AdminInviteAcceptResult {
+  email: string;
+  admin_role: string;
+  /** True if a new account was created; false if an existing one was promoted. */
+  created: boolean;
+  user_id: string;
+}
+
 // --- Sellers -------------------------------------------------------------
 
 export const SELLER_VERIFICATION_STATUSES = [
@@ -192,4 +239,6 @@ export const LIMITS = {
   payoutAccountNumber: 20,
   payoutAccountName: 100,
   imageMaxBytes: 10 * 1024 * 1024,
+  /** Admin password: 8+ chars with a digit, a lowercase and an uppercase. */
+  adminPasswordMin: 8,
 } as const;

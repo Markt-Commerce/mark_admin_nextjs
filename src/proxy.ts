@@ -9,7 +9,9 @@ import { type NextRequest, NextResponse } from "next/server";
  * - Session cookie on /login otherwise: go to the console.
  */
 const COOKIE = "markt_admin_session";
-const PUBLIC = ["/login", "/design-system"];
+// /accept-invite is reached by invitees who have no session yet: the
+// single-use token in the link is their only credential.
+const PUBLIC = ["/login", "/accept-invite", "/design-system"];
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
