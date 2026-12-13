@@ -1,8 +1,8 @@
 import { Star } from "lucide-react";
 import type { ReactNode } from "react";
-import type { DeliveryStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "@/lib/api/types";
+import type { AdminInviteStatus, DeliveryStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
-import { DELIVERY_STATUS, MARKET_STATUS, SELLER_VERIFICATION, type Tone, USER_STATUS } from "@/lib/status";
+import { ADMIN_INVITE_STATUS, DELIVERY_STATUS, MARKET_STATUS, SELLER_VERIFICATION, type Tone, USER_STATUS } from "@/lib/status";
 
 const tagTone: Record<Tone, string> = {
   success: "bg-success-bg text-success-fg",
@@ -85,6 +85,15 @@ export function UserStatusPill({ status }: { status: UserStatus }) {
 
 export function DeliveryStatusPill({ status }: { status: DeliveryStatus }) {
   const meta = DELIVERY_STATUS[status];
+  return (
+    <Badge tone={meta.tone} title={meta.description}>
+      {meta.label}
+    </Badge>
+  );
+}
+
+export function InviteStatusPill({ status }: { status: AdminInviteStatus }) {
+  const meta = ADMIN_INVITE_STATUS[status];
   return (
     <Badge tone={meta.tone} title={meta.description}>
       {meta.label}
