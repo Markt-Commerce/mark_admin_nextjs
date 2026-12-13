@@ -1,4 +1,5 @@
-import type { DeliveryStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+import type { DeliveryStatus, AdminInviteStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+
 
 /**
  * Status vocabulary: one label and tone per backend value. Pills read these
@@ -40,6 +41,12 @@ export const MARKET_STATUS: Record<MarketStatus, StatusMeta> = {
   flagged: { label: "Market flagged", tone: "attention", description: "Shop location doesn't match its market. Needs review." },
 };
 
+export const ADMIN_INVITE_STATUS: Record<AdminInviteStatus, StatusMeta> = {
+  pending: { label: "Invited", tone: "info", description: "Invitation sent. Waiting for them to accept." },
+  accepted: { label: "Accepted", tone: "success", description: "Accepted. Their staff account is active." },
+  revoked: { label: "Revoked", tone: "neutral", description: "The invitation was cancelled before it was used." },
+  expired: { label: "Expired", tone: "muted", description: "The invitation link passed its expiry unused." }
+ };
 /**
  * Delivery-user (rider) account status. New riders are registered INACTIVE
  * and can still sign in; only SUSPENDED blocks sign-in (backend
