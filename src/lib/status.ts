@@ -1,4 +1,5 @@
-import type { AdminInviteStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+import type { DeliveryStatus, AdminInviteStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+
 
 /**
  * Status vocabulary: one label and tone per backend value. Pills read these
@@ -44,7 +45,24 @@ export const ADMIN_INVITE_STATUS: Record<AdminInviteStatus, StatusMeta> = {
   pending: { label: "Invited", tone: "info", description: "Invitation sent. Waiting for them to accept." },
   accepted: { label: "Accepted", tone: "success", description: "Accepted. Their staff account is active." },
   revoked: { label: "Revoked", tone: "neutral", description: "The invitation was cancelled before it was used." },
-  expired: { label: "Expired", tone: "muted", description: "The invitation link passed its expiry unused." },
+  expired: { label: "Expired", tone: "muted", description: "The invitation link passed its expiry unused." }
+ };
+/**
+ * Delivery-user (rider) account status. New riders are registered INACTIVE
+ * and can still sign in; only SUSPENDED blocks sign-in (backend
+ * DeliveryUser.is_active).
+ */
+export const DELIVERY_STATUS: Record<DeliveryStatus, StatusMeta> = {
+  ACTIVE: { label: "Active", tone: "success", description: "On duty and able to take deliveries." },
+  INACTIVE: { label: "Inactive", tone: "neutral", description: "Registered and can sign in, but not currently on duty." },
+  SUSPENDED: { label: "Suspended", tone: "danger", description: "Blocked from signing in." },
+};
+
+export const DELIVERY_VEHICLE_LABEL: Record<string, string> = {
+  BIKE: "Bike",
+  CAR: "Car",
+  VAN: "Van",
+  TRUCK: "Truck",
 };
 
 export const ROLE_LABEL: Record<string, string> = {

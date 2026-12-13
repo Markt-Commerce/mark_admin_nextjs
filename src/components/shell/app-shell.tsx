@@ -16,6 +16,7 @@ export function navItemsFor(me: AdminMe): NavItem[] {
   if (can(me, "seller.view")) items.push({ href: "/sellers", label: "Sellers" });
   if (can(me, "user.view")) items.push({ href: "/users", label: "Users" });
   if (can(me, "user.manage_staff")) items.push({ href: "/invites", label: "Admin invites" });
+  if (can(me, "delivery.view")) items.push({ href: "/delivery-users", label: "Delivery" });
   return items;
 }
 
