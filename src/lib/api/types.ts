@@ -18,6 +18,8 @@ export const PERMISSIONS = [
   "seller.market_review",
   "seller.edit_payout",
   "seller.feature",
+  "delivery.view",
+  "delivery.register",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -179,6 +181,44 @@ export interface AdminSellerDetail extends AdminSellerListItem {
   market: AdminSellerMarket | null;
 }
 
+// --- Delivery users (riders) --------------------------------------------
+
+export const DELIVERY_STATUSES = ["ACTIVE", "INACTIVE", "SUSPENDED"] as const;
+export type DeliveryStatus = (typeof DELIVERY_STATUSES)[number];
+
+export const DELIVERY_VEHICLE_TYPES = ["BIKE", "CAR", "VAN", "TRUCK"] as const;
+export type DeliveryVehicleType = (typeof DELIVERY_VEHICLE_TYPES)[number];
+
+/** GET/POST /admin/delivery-users (one rider) */
+export interface DeliveryUser {
+  id: string;
+  name: string;
+  email: string | null;
+  phone_number: string | null;
+  status: DeliveryStatus;
+  vehicle_type: DeliveryVehicleType | null;
+  rating: number | null;
+  profile_picture: string | null;
+  created_at: string | null;
+}
+
+/** One rider that couldn't be created in a bulk request. */
+export interface DeliveryBulkError {
+  index: number;
+  name: string | null;
+  phone_number: string | null;
+  email: string | null;
+  message: string;
+}
+
+/** POST /admin/delivery-users/bulk */
+export interface DeliveryBulkResult {
+  created: DeliveryUser[];
+  errors: DeliveryBulkError[];
+  created_count: number;
+  error_count: number;
+}
+
 // --- Request limits (from the marshmallow validators) ---------------------
 
 export const LIMITS = {
@@ -192,4 +232,7 @@ export const LIMITS = {
   payoutAccountNumber: 20,
   payoutAccountName: 100,
   imageMaxBytes: 10 * 1024 * 1024,
+  deliveryNameMax: 100,
+  /** Bulk register: AdminDeliveryUserBulkRegisterSchema caps the list. */
+  deliveryBulkMax: 200,
 } as const;

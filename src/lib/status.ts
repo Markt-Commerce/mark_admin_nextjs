@@ -1,4 +1,4 @@
-import type { MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
+import type { DeliveryStatus, MarketStatus, SellerVerificationStatus, UserStatus } from "./api/types";
 
 /**
  * Status vocabulary: one label and tone per backend value. Pills read these
@@ -38,6 +38,24 @@ export const MARKET_STATUS: Record<MarketStatus, StatusMeta> = {
   unverified: { label: "Market unverified", tone: "neutral", description: "No market claim checked yet." },
   verified: { label: "Market verified", tone: "success", description: "Shop location matches its market." },
   flagged: { label: "Market flagged", tone: "attention", description: "Shop location doesn't match its market. Needs review." },
+};
+
+/**
+ * Delivery-user (rider) account status. New riders are registered INACTIVE
+ * and can still sign in; only SUSPENDED blocks sign-in (backend
+ * DeliveryUser.is_active).
+ */
+export const DELIVERY_STATUS: Record<DeliveryStatus, StatusMeta> = {
+  ACTIVE: { label: "Active", tone: "success", description: "On duty and able to take deliveries." },
+  INACTIVE: { label: "Inactive", tone: "neutral", description: "Registered and can sign in, but not currently on duty." },
+  SUSPENDED: { label: "Suspended", tone: "danger", description: "Blocked from signing in." },
+};
+
+export const DELIVERY_VEHICLE_LABEL: Record<string, string> = {
+  BIKE: "Bike",
+  CAR: "Car",
+  VAN: "Van",
+  TRUCK: "Truck",
 };
 
 export const ROLE_LABEL: Record<string, string> = {
